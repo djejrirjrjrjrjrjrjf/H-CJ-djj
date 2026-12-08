@@ -1,0 +1,21 @@
+{
+  "name": "termux-web",
+  "version": "1.0.0",
+  "description": "Web-based Termux-like IDE",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "node-pty": "^1.0.0",
+    "multer": "^1.4.5-lts.1",
+    "archiver": "^7.0.1",
+    "unzipper": "^0.11.6",
+    "express-session": "^1.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
