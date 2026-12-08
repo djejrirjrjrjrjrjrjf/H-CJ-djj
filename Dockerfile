@@ -1,9 +1,10 @@
 FROM node:20-bookworm
 
-# System packages: build tools + shell utilities + common dev tools
+# System packages: build tools, shells, and Python environments
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-pip \
+    python-is-python3 \
     make \
     g++ \
     gcc \
@@ -30,10 +31,11 @@ RUN npm install --omit=dev
 # Copy the rest
 COPY . .
 
-# Create workspace dir and a non-root user (safer)
+# Create workspace dir and a non-root user
 RUN mkdir -p /app/workspace && chown -R node:node /app
 USER node
 
+# Default workdir
 ENV WORKDIR=/app/workspace
 ENV NODE_ENV=production
 ENV PORT=3000
