@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termux Web</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login-screen">
+  <div class="login-box">
+    <h1>🔐 Termux Web</h1>
+    <input type="password" id="pwd" placeholder="Password" />
+    <button id="login-btn">Login</button>
+    <div id="login-err" class="err"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="toolbar">
+    <button id="btn-fm">📁 File Manager</button>
+    <button id="btn-term">💻 Terminal</button>
+    <div id="sessions"></div>
+    <button id="btn-new-term">+ New Terminal</button>
+    <button id="btn-close-term">✖ Close</button>
+    <button id="btn-logout" style="margin-left:auto">🚪 Logout</button>
+  </div>
+
+  <div id="fm-panel" class="panel hidden">
+    <div class="fm-header">
+      <span id="fm-path">/</span>
+      <button id="fm-up">⬆ Up</button>
+      <button id="fm-refresh">🔄</button>
+      <button id="fm-newfile">📄 New File</button>
+      <button id="fm-newdir">📁 New Folder</button>
+      <button id="fm-upload">⬆️ Upload</button>
+      <input type="file" id="fm-file" multiple style="display:none">
+    </div>
+    <div id="fm-list"></div>
+  </div>
+
+  <div id="term-panel" class="panel hidden">
+    <div id="term-container"></div>
+  </div>
+
+  <div id="editor-panel" class="panel hidden">
+    <div class="ed-header">
+      <span id="ed-name"></span>
+      <button id="ed-save">💾 Save</button>
+      <button id="ed-close">✖ Close</button>
+    </div>
+    <textarea id="ed-text" spellcheck="false"></textarea>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
